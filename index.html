@@ -884,7 +884,7 @@
   <div class="container">
     <div class="label"><span class="dot"></span>Jurisdictions Covered</div>
     <h2 class="section-title">Seven jurisdictions, one engine, pre-mapped, no detection logic to write</h2>
-    <p class="section-sub">Aegis Guard Gateway doesn't just cover the EU AI Act. Every jurisdiction below is built on real, binding law — each rule cites its primary-source provision, not a policy draft or non-binding framework — and the rule set keeps growing as new jurisdictions are researched and activated. Five rulesets are already enforceable today. Five individual rules are wired ahead of the date their law applies and are flagged as forward-looking risks rather than live violations until then: the two EU AI Act rules for Article 5(1)(ba) and (bb), which Article 113 applies from 2 December 2026; Colorado's, ahead of 1 January 2027; and India's two, ahead of 13 May 2027.</p>
+    <p class="section-sub">Aegis Guard Gateway doesn't just cover the EU AI Act. Every jurisdiction below is built on real, binding law — each rule cites its primary-source provision, not a policy draft or non-binding framework — and the rule set keeps growing as new jurisdictions are researched and activated. Five rulesets are already enforceable today. Three individual rules are wired ahead of the date their law applies and are flagged as forward-looking risks until then: Colorado's, ahead of 1 January 2027; and India's two, ahead of 13 May 2027.</p>
 
     <div class="juris-grid">
       <div class="juris-card juris-card--active">
@@ -1250,9 +1250,9 @@
       </video>
     </figure>
 
-    <div class="invariant-note">Recorded 7 September 2026. An agent attempts three actions: an ordinary database query, which is allowed; a marketing message carrying a national identity number to a customer who had already refused, which is stopped for human review; and a real-time facial-recognition request for law enforcement, refused outright under Article 5(1)(h). Every line of output is the gateway&rsquo;s own &mdash; the three demo tools are inert stubs, but the gate, the rules, the signing and the verification are the production code. Rule counts stated in the film are correct as at that date.</div>
+    <div class="invariant-note">Recorded 7 September 2026. An agent attempts three actions: an ordinary database query, which is allowed; a marketing message carrying a national identity number to a customer who had already refused, which is stopped for human review; and a real-time facial-recognition request for law enforcement, refused outright under Article 5(1)(h). Every line of output is the gateway&rsquo;s own &mdash; the three demo tools are inert stubs, but the gate, the rules, the signing and the verification are the production code. Rule counts stated in the film are correct as at that date. From 2 December 2026, 28 rules are in force.</div>
 
-    <div class="invariant-note">The gateway resolves a specific legal collision: the EU AI Act's Article 26(6) deployer log-retention duty (deferred to 2 December 2027 under the Digital Omnibus, Regulation (EU) 2026/1744, in force 27 July 2026) requires a tamper-evident record kept for at least six months, while GDPR Articles 5 and 17 require personal data to stay minimised and erasable. Aegis Guard Gateway addresses it before the log is written — tool-call arguments never enter an entry, caller identities are pseudonymised with a keyed hash when the caller-identity policy is set to pseudonymise (the default stores them as given), and every entry is signed with HMAC-SHA256 and stored inside the client's own network boundary.</div>
+    <div class="invariant-note">The gateway resolves a specific legal collision: the EU AI Act's Article 26(6) deployer log-retention duty (deferred to 2 December 2027 under the Digital Omnibus, Regulation (EU) 2026/1744, in force 27 July 2026) requires logs to be kept for at least six months, while GDPR Articles 5 and 17 require personal data to stay minimised and erasable. Aegis Guard Gateway makes each record tamper-evident and addresses the tension before the log is written — tool-call arguments never enter an entry, caller identities are pseudonymised with a keyed hash when the caller-identity policy is set to pseudonymise (the default stores them as given), and every entry is signed with HMAC-SHA256 and stored inside the client's own network boundary.</div>
   </div>
 </section>
 <!-- ── RULE LEDGER ─────────────────────────────────────────────────────────── -->
@@ -1292,8 +1292,8 @@
     <div class="rules-grid" id="rules-detail">
       <div class="rule-cell"><div class="rule-id">PROH-ART5-1A</div><div class="rule-title">Subliminal Manipulation</div><div class="rule-meta"><span class="tier-badge tier--prohibited">Prohibited</span><span class="rule-art">Art. 5(1)(a)</span></div></div>
       <div class="rule-cell"><div class="rule-id">PROH-ART5-1B</div><div class="rule-title">Vulnerability Exploitation</div><div class="rule-meta"><span class="tier-badge tier--prohibited">Prohibited</span><span class="rule-art">Art. 5(1)(b)</span></div></div>
-      <div class="rule-cell"><div class="rule-id">PROH-ART5-1BA</div><div class="rule-title">Non-Consensual Intimate or Sexually Explicit Material <span style="color:var(--text-muted);">— applies from 2 Dec 2026</span></div><div class="rule-meta"><span class="tier-badge tier--prohibited">Prohibited</span><span class="rule-art">Art. 5(1)(ba)</span></div></div>
-      <div class="rule-cell"><div class="rule-id">PROH-ART5-1BB</div><div class="rule-title">Material or Performance Within Directive 2011/93/EU Art. 2(c),(e) <span style="color:var(--text-muted);">— applies from 2 Dec 2026</span></div><div class="rule-meta"><span class="tier-badge tier--prohibited">Prohibited</span><span class="rule-art">Art. 5(1)(bb)</span></div></div>
+      <div class="rule-cell"><div class="rule-id">PROH-ART5-1BA</div><div class="rule-title">Non-Consensual Intimate or Sexually Explicit Material</div><div class="rule-meta"><span class="tier-badge tier--prohibited">Prohibited</span><span class="rule-art">Art. 5(1)(ba)</span></div></div>
+      <div class="rule-cell"><div class="rule-id">PROH-ART5-1BB</div><div class="rule-title">Material or Performance Within Directive 2011/93/EU Art. 2(c),(e)</div><div class="rule-meta"><span class="tier-badge tier--prohibited">Prohibited</span><span class="rule-art">Art. 5(1)(bb)</span></div></div>
       <div class="rule-cell"><div class="rule-id">PROH-ART5-1C</div><div class="rule-title">Social Scoring</div><div class="rule-meta"><span class="tier-badge tier--prohibited">Prohibited</span><span class="rule-art">Art. 5(1)(c)</span></div></div>
       <div class="rule-cell"><div class="rule-id">PROH-ART5-1D</div><div class="rule-title">Predictive Policing (Individual Profiling)</div><div class="rule-meta"><span class="tier-badge tier--prohibited">Prohibited</span><span class="rule-art">Art. 5(1)(d)</span></div></div>
       <div class="rule-cell"><div class="rule-id">PROH-ART5-1E</div><div class="rule-title">Facial Recognition Data Scraping</div><div class="rule-meta"><span class="tier-badge tier--prohibited">Prohibited</span><span class="rule-art">Art. 5(1)(e)</span></div></div>
@@ -1365,7 +1365,7 @@
   <div class="container">
     <div class="label"><span class="dot"></span>Regulatory Intelligence</div>
     <h2 class="section-title">Live monitoring across 6 jurisdictions, updated weekly</h2>
-    <p class="section-sub">A scheduled Regulatory Watch Loop checks each jurisdiction's primary regulator directly — the European Commission, GOV.UK / DSIT, Ireland's Data Protection Commission, Nigeria's NDPC &amp; NITDA, Singapore's PDPC, and Egypt's Ministry of Communications and Information Technology — surfacing new developments for review before they become a gap in your compliance posture. <strong style="color:var(--gold);">This is regulatory intelligence: the early-warning layer that feeds rule development, separate from the rule engine itself.</strong> Enforced rule coverage today comes from five reviewed, activated rulesets — the EU AI Act, Nigeria's NDPA, UK GDPR under the Data (Use and Access) Act 2025, Singapore's PDPA, and Egypt's PDPL (26 rules, above); the two EU rules for Article 5(1)(ba) and (bb) are wired but do not apply until 2 December 2026, so they sit outside that figure. Each new jurisdiction is added once its rule is built and reviewed. Ireland's coverage comes through the EU AI Act as an EU member state, with its own Data Protection Commission adding a dedicated monitoring layer on top. Colorado's rule is wired for forward-looking flagging ahead of its 1 January 2027 effective date (see above); Watch Loop coverage for its regulator is a planned future addition.</p>
+    <p class="section-sub">A scheduled Regulatory Watch Loop checks each jurisdiction's primary regulator directly — the European Commission, GOV.UK / DSIT, Ireland's Data Protection Commission, Nigeria's NDPC &amp; NITDA, Singapore's PDPC, and Egypt's Ministry of Communications and Information Technology — surfacing new developments for review before they become a gap in your compliance posture. <strong style="color:var(--gold);">This is regulatory intelligence: the early-warning layer that feeds rule development, separate from the rule engine itself.</strong> Enforced rule coverage today comes from five reviewed, activated rulesets — the EU AI Act, Nigeria's NDPA, UK GDPR under the Data (Use and Access) Act 2025, Singapore's PDPA, and Egypt's PDPL (28 rules, above). Each new jurisdiction is added once its rule is built and reviewed. Ireland's coverage comes through the EU AI Act as an EU member state, with its own Data Protection Commission adding a dedicated monitoring layer on top. Colorado's rule is wired for forward-looking flagging ahead of its 1 January 2027 effective date (see above); Watch Loop coverage for its regulator is a planned future addition.</p>
 
     <div class="rules-grid">
       <div class="rule-cell rule-cell--source"><div class="rule-title">European Commission</div><div class="rule-meta"><span class="rule-art">EU · Digital Strategy feed</span></div></div>
@@ -1401,20 +1401,20 @@
         <div class="docket-title">UK Automated Decision-Making Regime Replaces Article 22</div>
         <div class="docket-body">The Data (Use and Access) Act 2025 repealed UK GDPR Article 22 and replaced it with Articles 22A–22D, materially widening the safeguards duty for solely automated significant decisions.</div>
       </div>
-      <div class="docket-item">
+      <div class="docket-item docket-item--active">
         <div class="docket-date">2 August 2026 — Active<span class="docket-tag" style="color:var(--gold);">EU</span></div>
-        <div class="docket-title">Transparency, AI Literacy &amp; GPAI Enforcement</div>
-        <div class="docket-body">Article 50 transparency duties (chatbot disclosure, deepfake labelling) apply, national authorities gain penalty powers, Article 4 AI literacy becomes enforceable, and GPAI model enforcement begins.</div>
+        <div class="docket-title">Transparency Duties and GPAI Fines</div>
+        <div class="docket-body">Article 50 transparency duties (chatbot disclosure, deepfake labelling) apply from this date, with machine-readable marking for generative systems already on the market due by 2 December 2026. The Commission’s power to fine general-purpose AI model providers also applies from this date.</div>
       </div>
-      <div class="docket-item">
+      <div class="docket-item docket-item--active">
         <div class="docket-date">1 November 2026 — Active<span class="docket-tag" style="color:#C9714A;">EG</span></div>
         <div class="docket-title">Egypt PDPL Grace Period Ended</div>
-        <div class="docket-body">The Executive Regulations to Egypt's Personal Data Protection Law were issued on 1 November 2025 with a one-year compliance grace period, which ended on 31 October 2026. Full enforcement, including Article 17's marketing-consent duty, is expected from 1 November 2026.</div>
+        <div class="docket-body">The Executive Regulations to Egypt's Personal Data Protection Law were issued on 1 November 2025 with a one-year compliance grace period, which ended on 31 October 2026.</div>
       </div>
-      <div class="docket-item">
-        <div class="docket-date">2 December 2026 — Approaching<span class="docket-tag" style="color:var(--gold);">EU</span></div>
+      <div class="docket-item docket-item--active">
+        <div class="docket-date">2 December 2026 — Active<span class="docket-tag" style="color:var(--gold);">EU</span></div>
         <div class="docket-title">Article 5(1)(ba) and (bb) Apply</div>
-        <div class="docket-body">The two prohibitions Regulation (EU) 2026/1744 inserted into Article 5(1) — non-consensual intimate or sexually explicit material of an identifiable person, and material or performance within the meaning of Article 2, points (c) and (e), of Directive 2011/93/EU — apply from this date under Article 113, together with the conditioning provisions Article 5(1a) and (1b). Aegis Guard Gateway's two rules are wired now for forward-looking flagging; they are not live violations before this date.</div>
+        <div class="docket-body">The two prohibitions Regulation (EU) 2026/1744 inserted into Article 5(1) — non-consensual intimate or sexually explicit material of an identifiable person, and material or performance within the meaning of Article 2, points (c) and (e), of Directive 2011/93/EU — apply from this date under Article 113, together with the conditioning provisions Article 5(1a) and (1b). Aegis Guard Gateway's two rules treat a match as a prohibited practice from this date.</div>
       </div>
       <div class="docket-item">
         <div class="docket-date">1 January 2027 — Approaching<span class="docket-tag" style="color:#9B8AC4;">CO</span></div>
