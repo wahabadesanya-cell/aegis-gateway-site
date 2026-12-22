@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self' https://formsubmit.co; frame-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Release notices — Aegis Guard Gateway</title>
+  <title>Release notices | Aegis Guard Gateway</title>
   <meta name="description" content="Dated notices of changes in upcoming releases of Aegis Guard Gateway." />
   <link rel="canonical" href="https://gateway.adesanyaaiadvisory.com/release-notices.html" />
   <link href="/fonts/fonts.css" rel="stylesheet">
@@ -29,15 +29,16 @@
 <main>
   <a class="back" href="/">← Aegis Guard Gateway</a>
   <h1>Release notices</h1>
-  <p class="lede">Changes to how the software blocks, permits or records actions are published here ahead of the release that carries them.</p>
+  <p class="lede">Aegis Guard Gateway gives notice of each change to how the software blocks, permits or records actions, at least 10 Business Days before release where practicable.</p>
 
   <article id="release-0-2-4">
     <h2>Release 0.2.4</h2>
     <div class="date">Notice published 22 December 2026</div>
-    <p>Release 0.2.4 of Aegis Guard Gateway is planned for Monday 11 January 2027, and may be released from Tuesday 5 January 2027. It changes the offline verifier, <code>aegis-verify</code>.</p>
-    <p>Given a key manifest, the verifier reports a failure for a record that carries no Ed25519 signature, for a log that holds no records, and for a record that is out of its place in its run. One option, <code>--allow-unsigned</code>, accepts records written before signing was switched on, and the report then says so on its first line.</p>
-    <p>The gateway blocks, permits and records every call as it does today. A scheduled verifier run on the same log can change from exit code 0 to exit code 1.</p>
-    <p>You decide when to install each release. The release before 0.2.4 stays supported for 90 days after 0.2.4 is published.</p>
+    <p>Release 0.2.4 of Aegis Guard Gateway is planned for Monday 11 January 2027 and may be released from Friday 8 January 2027. It changes the offline verifier, <code>aegis-verify</code>, which checks the signed log the gateway writes. Release 0.2.3, due on Friday 1 January 2027, carries its own notice.</p>
+    <p>The verifier reports a failure for a log that holds no records, for a record that is copied, moved or repeated within its run, and for a line that repeats a JSON key or carries a malformed <code>hmac</code> field. Given a key manifest, it also reports a failure for a record that carries no Ed25519 public-key signature and for a log in which no signature verified. Until 0.2.4, the verifier can report PASSED for a log with an unsigned record, for an empty log, and for a signed record copied into the place of another.</p>
+    <p>One option, <code>--allow-unsigned</code>, accepts records written before signing was switched on, and the first line of the report then says so. An unsigned record that follows a signed record of the same run fails with the option as well. The first line reads the single word PASSED only when every record's signature verified; in other passing cases, words in brackets say what was accepted without a signature check.</p>
+    <p>In release 0.2.4 the gateway blocks, permits and records every call as it does in release 0.2.3. A scheduled verifier run on the same log can change from exit code 0 (pass) to exit code 1 (fail). A run that names a missing file or an unusable key manifest ends with exit code 2. Review any scheduled job that reads the exit code or the first line of the report.</p>
+    <p>You decide when to install each release. Release 0.2.3 stays supported for 90 days after 0.2.4 is released and receives fixes for any defect that could let a call pass the gate, alter a record or make the software fail open.</p>
   </article>
 </main>
 <footer>Adesanya AI Advisory Limited · Registered in Ireland, company number 829049 · <a href="mailto:abdulwahab@adesanyaaiadvisory.com">Contact</a></footer>
