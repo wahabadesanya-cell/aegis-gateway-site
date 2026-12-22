@@ -18,6 +18,7 @@
     h1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 2rem; margin: 2rem 0 0.5rem; }
     .lede { color: #A8A29A; margin-bottom: 2.5rem; }
     article { background: #131318; border: 1px solid #29292F; border-left: 3px solid #C9A14A; border-radius: 6px; padding: 1.75rem; }
+    article + article { margin-top: 1.5rem; }
     article h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 1.2rem; margin-bottom: 0.25rem; }
     .date { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #C9A14A; margin-bottom: 1rem; }
     article p { color: #A8A29A; margin-top: 0.9rem; }
@@ -31,10 +32,19 @@
   <h1>Release notices</h1>
   <p class="lede">Aegis Guard Gateway gives notice of each change to how the software blocks, permits or records actions, at least 10 Business Days before release where practicable.</p>
 
+  <article id="release-0-2-3">
+    <h2>Release 0.2.3</h2>
+    <div class="date">Notice published 22 December 2026</div>
+    <p>Release 0.2.3 of Aegis Guard Gateway is planned for Friday 1 January 2027, the day Colorado SB 26-189 takes effect under section 5 of the act. The notice is shorter than 10 Business Days because the change follows the date a covered law commences.</p>
+    <p>From that day the rule <code>HIGH-CO-SB189-ADMT-CONSEQUENTIAL</code> describes the act as in force. Its article reference, which the record carries, reads "in force from 1 Jan 2027". Its required action opens with a scope check for one exclusion in the act that is left to the reader to assess: a tool an individual uses solely to summarize, organize, translate, draft, route, or present information for human review of administrative processing. The rule-set fingerprint changes, and the release notes name the new one.</p>
+    <p>The rules <code>PROH-ART5-1BA</code> and <code>PROH-ART5-1BB</code>, for Article 5(1)(ba) and (bb) of Regulation (EU) 2024/1689, drop "(applies 2 Dec 2026)" from their titles. One log line now counts as forward-looking only the findings whose law is still ahead of its date.</p>
+    <p>What each rule matches and blocks, and the date each rule starts to block, stay as they are. A record written under 0.2.3 can read differently from one written under 0.2.2.</p>
+  </article>
+
   <article id="release-0-2-4">
     <h2>Release 0.2.4</h2>
     <div class="date">Notice published 22 December 2026</div>
-    <p>Release 0.2.4 of Aegis Guard Gateway is planned for Monday 11 January 2027 and may be released from Friday 8 January 2027. It changes the offline verifier, <code>aegis-verify</code>, which checks the signed log the gateway writes. Release 0.2.3, due on Friday 1 January 2027, carries its own notice.</p>
+    <p>Release 0.2.4 of Aegis Guard Gateway is planned for Monday 11 January 2027 and may be released from Friday 8 January 2027. It changes the offline verifier, <code>aegis-verify</code>, which checks the signed log the gateway writes. Release 0.2.3, due on Friday 1 January 2027, carries its own notice above.</p>
     <p>The verifier reports a failure for a log that holds no records, for a record that is copied, moved or repeated within its run, and for a line that repeats a JSON key or carries a malformed <code>hmac</code> field. Given a key manifest, it also reports a failure for a record that carries no Ed25519 public-key signature and for a log in which no signature verified. Until 0.2.4, the verifier can report PASSED for a log with an unsigned record, for an empty log, and for a signed record copied into the place of another.</p>
     <p>One option, <code>--allow-unsigned</code>, accepts records written before signing was switched on, and the first line of the report then says so. An unsigned record that follows a signed record of the same run fails with the option as well. The first line reads the single word PASSED only when every record's signature verified; in other passing cases, words in brackets say what was accepted without a signature check.</p>
     <p>In release 0.2.4 the gateway blocks, permits and records every call as it does in release 0.2.3. A scheduled verifier run on the same log can change from exit code 0 (pass) to exit code 1 (fail). A run that names a missing file or an unusable key manifest ends with exit code 2. Review any scheduled job that reads the exit code or the first line of the report.</p>
