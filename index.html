@@ -978,7 +978,7 @@
       <p style="margin-bottom:1.25rem;">Rather than auditing outputs after the fact, Aegis Guard Gateway intercepts every JSON-RPC tool call at the point of execution — before your tool's own business logic runs — classifying the intent, blocking prohibited operations, and writing a cryptographically signed audit record in a single atomic operation. Your compliance posture is enforced, not reported.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
         <div style="font-size:0.85rem;color:var(--text-secondary);"><strong style="color:var(--gold);">Prevent, not detect.</strong> Hard blocks on PROHIBITED-tier operations execute before the downstream tool function runs.</div>
-        <div style="font-size:0.85rem;color:var(--text-secondary);"><strong style="color:var(--gold);">Verifiable records.</strong> Every evaluation produces a tamper-evident record, sealed with HMAC-SHA256, that the key holder can verify offline.</div>
+        <div style="font-size:0.85rem;color:var(--text-secondary);"><strong style="color:var(--gold);">Verifiable records.</strong> Every tool call the gateway allows or blocks produces a tamper-evident record, sealed with HMAC-SHA256, that the key holder can verify offline.</div>
         <div style="font-size:0.85rem;color:var(--text-secondary);"><strong style="color:var(--gold);">Continuous control tagging.</strong> Control ids from the gateway's registry are injected into every audit record without configuration.</div>
       </div>
     </div>
