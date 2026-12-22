@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self' https://formsubmit.co; frame-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Release notices — Aegis Guard Gateway</title>
+  <meta name="description" content="Dated notices of changes in upcoming releases of Aegis Guard Gateway." />
+  <link rel="canonical" href="https://gateway.adesanyaaiadvisory.com/release-notices.html" />
+  <link href="/fonts/fonts.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0A0A0C; color: #F2EFE9; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.75; }
+    main { max-width: 760px; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+    a { color: #C9A14A; }
+    .back { font-size: 0.85rem; text-decoration: none; }
+    h1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 2rem; margin: 2rem 0 0.5rem; }
+    .lede { color: #A8A29A; margin-bottom: 2.5rem; }
+    article { background: #131318; border: 1px solid #29292F; border-left: 3px solid #C9A14A; border-radius: 6px; padding: 1.75rem; }
+    article h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 1.2rem; margin-bottom: 0.25rem; }
+    .date { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #C9A14A; margin-bottom: 1rem; }
+    article p { color: #A8A29A; margin-top: 0.9rem; }
+    code { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.9em; color: #F2EFE9; background: #08080A; padding: 0.1em 0.35em; border-radius: 3px; }
+    footer { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 3rem; font-size: 0.78rem; color: #A8A29A; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← Aegis Guard Gateway</a>
+  <h1>Release notices</h1>
+  <p class="lede">Changes to how the software blocks, permits or records actions are published here ahead of the release that carries them.</p>
+
+  <article id="release-0-2-4">
+    <h2>Release 0.2.4</h2>
+    <div class="date">Notice published 22 December 2026</div>
+    <p>Release 0.2.4 of Aegis Guard Gateway is planned for Monday 11 January 2027, and may be released from Tuesday 5 January 2027. It changes the offline verifier, <code>aegis-verify</code>.</p>
+    <p>Given a key manifest, the verifier reports a failure for a record that carries no Ed25519 signature, for a log that holds no records, and for a record that is out of its place in its run. One option, <code>--allow-unsigned</code>, accepts records written before signing was switched on, and the report then says so on its first line.</p>
+    <p>The gateway blocks, permits and records every call as it does today. A scheduled verifier run on the same log can change from exit code 0 to exit code 1.</p>
+    <p>You decide when to install each release. The release before 0.2.4 stays supported for 90 days after 0.2.4 is published.</p>
+  </article>
+</main>
+<footer>Adesanya AI Advisory Limited · Registered in Ireland, company number 829049 · <a href="mailto:abdulwahab@adesanyaaiadvisory.com">Contact</a></footer>
+</body>
+</html>
